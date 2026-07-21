@@ -21,10 +21,10 @@ const Login = () => {
         login(res.data[0]);
         navigate('/');
       } else {
-        setError('Email və ya şifrə yanlışdır.');
+        setError('Incorrect email or password.');
       }
     } catch (err) {
-      setError('Giriş zamanı xəta baş verdi.');
+      setError('An error occurred during login.');
     }
   };
 
@@ -58,10 +58,10 @@ const Login = () => {
         </Box>
 
         <Typography variant="h4" sx={{ fontWeight: 900, mb: 1, textAlign: 'center' }}>
-          Xoş Gəlmisiniz! 👋
+          Welcome Back! 👋
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3.5, textAlign: 'center' }}>
-          Səyahətlərinizi idarə etmək üçün daxil olun
+          Log in to manage your travels
         </Typography>
 
         {error && (
@@ -75,7 +75,7 @@ const Login = () => {
             required
             margin="normal"
             fullWidth
-            label="Email ünvanı"
+            label="Email Address"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -85,7 +85,7 @@ const Login = () => {
             required
             margin="normal"
             fullWidth
-            label="Şifrə"
+            label="Password"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -106,15 +106,15 @@ const Login = () => {
               transition: 'all 0.3s ease'
             }}
           >
-            Daxil Ol
+            Sign In
           </Button>
         </Box>
 
         <Box sx={{ mt: 3, textAlign: 'center' }}>
           <Typography variant="body2" color="text.secondary">
-            Hesabınız yoxdur?{' '}
+            Don't have an account?{' '}
             <MuiLink component={Link} to="/signup" sx={{ fontWeight: 700, textDecoration: 'none', color: 'primary.main' }}>
-              Qeydiyyatdan keçin
+              Sign up
             </MuiLink>
           </Typography>
         </Box>

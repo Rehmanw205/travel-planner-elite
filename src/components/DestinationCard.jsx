@@ -113,7 +113,7 @@ function DestinationCard({ dest, getActivityIcon, onPlan }) {
               }
             }}
           >
-            Planlarımıza Əlavə Et
+            Add to Plans
           </Button>
         </CardContent>
       </Card>

@@ -18,31 +18,30 @@ const SignUp = () => {
     setError('');
 
     try {
-      // 1. Əvvəlcə bu emailin bazada olub-olmadığını yoxlayırıq
+      // 1. Check if this email already exists in the database
       const checkRes = await api.get(`/users?email=${email}`);
       if (checkRes.data && checkRes.data.length > 0) {
-        setError('Bu email artıq qeydiyyatdan keçib.');
+        setError('This email is already registered.');
         return;
       }
 
-      // 2. Yeni istifadəçini db.json-a əlavə edirik
+      // 2. Add the new user to db.json
       const res = await api.post('/users', { name, email, password });
       
       if (res && res.data) {
         try {
-          // 3. Kontekstdəki login funksiyasını çağırırıq
+          // 3. Call the login function in context
           login(res.data);
           navigate('/');
         } catch (loginErr) {
-          // Əgər login funksiyasında problem olarsa, məlumat bazaya yazılıb amma 
-          // avtomatik giriş alınmırsa, birbaşa Login səhifəsinə yönləndiririk
-          console.error("Login xətası:", loginErr);
+          // If there's an issue with the login function, redirect directly to Login
+          console.error("Login error:", loginErr);
           navigate('/signin');
         }
       }
     } catch (err) {
-      console.error("Qeydiyyat xətası:", err);
-      setError('Qeydiyyat zamanı xəta baş verdi.');
+      console.error("Registration error:", err);
+      setError('An error occurred during registration.');
     }
   };
 
@@ -76,10 +75,10 @@ const SignUp = () => {
         </Box>
 
         <Typography variant="h4" sx={{ fontWeight: 900, mb: 1, textAlign: 'center' }}>
-          Hesab Yarat 🚀
+          Create Account 🚀
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3.5, textAlign: 'center' }}>
-          Səyahətləri planlamağa dərhal başla
+          Start planning your trips right away
         </Typography>
 
         {error && (
@@ -93,7 +92,7 @@ const SignUp = () => {
             required
             margin="normal"
             fullWidth
-            label="Ad və Soyad"
+            label="Full Name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             sx={{ mb: 2, '& .MuiOutlinedInput-root': { borderRadius: 3 } }}
@@ -102,7 +101,7 @@ const SignUp = () => {
             required
             margin="normal"
             fullWidth
-            label="Email ünvanı"
+            label="Email Address"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -112,7 +111,7 @@ const SignUp = () => {
             required
             margin="normal"
             fullWidth
-            label="Şifrə"
+            label="Password"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -134,15 +133,15 @@ const SignUp = () => {
               transition: 'all 0.3s ease'
             }}
           >
-            Qeydiyyatdan Keç
+            Sign Up
           </Button>
         </Box>
 
         <Box sx={{ mt: 3, textAlign: 'center' }}>
           <Typography variant="body2" color="text.secondary">
-            Artıq hesabınız var?{' '}
+            Already have an account?{' '}
             <MuiLink component={Link} to="/signin" sx={{ fontWeight: 700, textDecoration: 'none', color: 'secondary.main' }}>
-              Daxil olun
+              Sign in
             </MuiLink>
           </Typography>
         </Box>

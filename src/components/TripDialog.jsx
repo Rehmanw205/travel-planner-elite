@@ -36,14 +36,14 @@ const TripDialog = ({
       }}
     >
       <DialogTitle sx={{ fontWeight: 800, fontSize: '1.4rem', pb: 1, display: 'flex', alignItems: 'center', gap: 1.5, color: 'primary.main' }}>
-        <TravelIcon color="primary" /> Səyahət Marşrutu Qur 
+        <TravelIcon color="primary" /> Create Travel Itinerary
       </DialogTitle>
       <form onSubmit={onSubmit}>
         <DialogContent sx={{ pt: 2 }}>
           <TextField
             required
             margin="normal"
-            label="Haraya gidirsiniz? (Ölkə / Şəhər)"
+            label="Where are you going? (Country / City)"
             fullWidth
             value={formData.destination}
             onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
@@ -51,11 +51,11 @@ const TripDialog = ({
           />
 
           <Grid container spacing={2} sx={{ mb: 2 }}>
-            <Grid size={{ xs: 6 }}>
+            <Grid item xs={6}>
               <TextField
                 required
                 type="date"
-                label="Başlama Tarixi"
+                label="Start Date"
                 slotProps={{ inputLabel: { shrink: true } }}
                 fullWidth
                 value={formData.startDate}
@@ -63,11 +63,11 @@ const TripDialog = ({
                 sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2.5 } }}
               />
             </Grid>
-            <Grid size={{ xs: 6 }}>
+            <Grid item xs={6}>
               <TextField
                 required
                 type="date"
-                label="Bitmə Tarixi"
+                label="End Date"
                 slotProps={{ inputLabel: { shrink: true } }}
                 fullWidth
                 value={formData.endDate}
@@ -79,7 +79,7 @@ const TripDialog = ({
 
           <TextField
             margin="normal"
-            label="Təxmini Büdcə ($)"
+            label="Estimated Budget ($)"
             type="number"
             fullWidth
             value={formData.budget}
@@ -90,7 +90,7 @@ const TripDialog = ({
           {(!formData.imageUrl || formData.destination === '') && (
             <TextField
               margin="normal"
-              label="Şəkil URL"
+              label="Image URL"
               fullWidth
               value={formData.imageUrl}
               onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
@@ -98,28 +98,28 @@ const TripDialog = ({
             />
           )}
 
-          <Divider sx={{ my: 3 }}><Chip label="Ziyarət Ediləcək Məkanlar" size="small" sx={{ fontWeight: 700 }} /></Divider>
+          <Divider sx={{ my: 3 }}><Chip label="Places to Visit" size="small" sx={{ fontWeight: 700 }} /></Divider>
 
           <Grid container spacing={1.5} sx={{ mb: 2, alignItems: 'center' }}>
-            <Grid size={{ xs: 4 }}>
+            <Grid item xs={4}>
               <FormControl fullWidth size="small">
-                <InputLabel>Növü</InputLabel>
+                <InputLabel>Type</InputLabel>
                 <Select
                   value={activityType}
-                  label="Növü"
+                  label="Type"
                   onChange={(e) => setActivityType(e.target.value)}
                   sx={{ borderRadius: 2 }}
                 >
-                  <MenuItem value="Restoran">🍽️ Restoran</MenuItem>
-                  <MenuItem value="Muzey">🏛️ Muzey</MenuItem>
-                  <MenuItem value="Sərgi">🎨 Sərgi</MenuItem>
-                  <MenuItem value="Gəzinti">🌲 Gəzinti</MenuItem>
+                  <MenuItem value="Restoran">🍽️ Restaurant</MenuItem>
+                  <MenuItem value="Muzey">🏛️ Museum</MenuItem>
+                  <MenuItem value="Sərgi">🎨 Exhibition</MenuItem>
+                  <MenuItem value="Gəzinti">🌲 Sightseeing</MenuItem>
                 </Select>
               </FormControl>
             </Grid>
-            <Grid size={{ xs: 6 }}>
+            <Grid item xs={6}>
               <TextField
-                label="Məkanın Adı"
+                label="Place Name"
                 fullWidth
                 size="small"
                 value={activityName}
@@ -127,7 +127,7 @@ const TripDialog = ({
                 sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
               />
             </Grid>
-            <Grid size={{ xs: 2 }}>
+            <Grid item xs={2}>
               <Button
                 variant="contained"
                 color="primary"
@@ -158,14 +158,14 @@ const TripDialog = ({
             ))}
             {formData.activities.length === 0 && (
               <Typography variant="body2" display="block" align="center" sx={{ py: 2, color: 'text.secondary' }}>
-                Hələ heç bir məkan əlavə etmədiniz.
+                No places added yet.
               </Typography>
             )}
           </List>
 
           <TextField
             margin="normal"
-            label="Ümumi Qeydlər"
+            label="General Notes"
             fullWidth
             multiline
             rows={2}
@@ -175,7 +175,7 @@ const TripDialog = ({
           />
         </DialogContent>
         <DialogActions sx={{ p: 3, pt: 1 }}>
-          <Button onClick={onClose} color="inherit" sx={{ fontWeight: 600, borderRadius: 2 }}>Ləğv et</Button>
+          <Button onClick={onClose} color="inherit" sx={{ fontWeight: 600, borderRadius: 2 }}>Cancel</Button>
           <Button 
             type="submit" 
             variant="contained" 
@@ -188,7 +188,7 @@ const TripDialog = ({
               boxShadow: '0 8px 20px rgba(156, 39, 176, 0.3)' 
             }}
           >
-            Marşrutu Yadda Saxla
+            Save Itinerary
           </Button>
         </DialogActions>
       </form>

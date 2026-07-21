@@ -24,14 +24,13 @@ import TripDialog from '../components/TripDialog';
 function Home() {
   const { user } = useAuth();
   
-  // URL Query Parameters ilə Tab idarəetməsi
   const [searchParams, setSearchParams] = useSearchParams();
   const tabParam = searchParams.get('tab');
 
   const getTabFromParam = (param) => {
     if (param === 'places') return 1;
     if (param === 'trips') return 2;
-    return 0; // default destinations
+    return 0;
   };
 
   const getParamFromTab = (index) => {
@@ -51,9 +50,8 @@ function Home() {
   const [myTrips, setMyTrips] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Yeni Filtr State-ləri
-  const [selectedCountry, setSelectedCountry] = useState('Bütün ölkələr');
-  const [selectedCategory, setSelectedCategory] = useState('Bütün kateqoriyalar');
+  const [selectedCountry, setSelectedCountry] = useState('All Countries');
+  const [selectedCategory, setSelectedCategory] = useState('All Categories');
 
   const [open, setOpen] = useState(false);
 
@@ -89,7 +87,7 @@ function Home() {
         setMyTrips(tripsRes.data);
       }
     } catch (error) {
-      console.error("Məlumatlar yüklənərkən xəta:", error);
+      console.error("Error loading data:", error);
     }
   };
 
@@ -149,7 +147,7 @@ function Home() {
       if (isAlreadyAdded) {
         setSnackbar({
           open: true,
-          message: `"${place.name}" artıq bu səyahət planınızda mövcuddur!`,
+          message: `"${place.name}" is already in this travel plan!`,
           severity: 'warning'
         });
         return;
@@ -165,15 +163,15 @@ function Home() {
         await fetchInitialData();
         setSnackbar({
           open: true,
-          message: `"${place.name}" uğurla "${matchingTrip.destination}" planınıza əlavə olundu! 🎯`,
+          message: `"${place.name}" successfully added to your "${matchingTrip.destination}" plan! 🎯`,
           severity: 'success'
         });
         setSearchParams({ tab: 'trips' });
       } catch (error) {
-        console.error("Məkan əlavə edilərkən xəta:", error);
+        console.error("Error adding place:", error);
         setSnackbar({
           open: true,
-          message: "Məkan əlavə edilərkən xəta baş verdi.",
+          message: "An error occurred while adding the place.",
           severity: 'error'
         });
       }
@@ -214,14 +212,14 @@ function Home() {
       setSearchParams({ tab: 'trips' });
       setSnackbar({
         open: true,
-        message: "Yeni səyahət planınız uğurla yaradıldı! ✈️",
+        message: "Your new travel plan was successfully created! ✈️",
         severity: 'success'
       });
     } catch (error) {
-      console.error("Plan yadda saxlanılarkən xəta:", error);
+      console.error("Error saving plan:", error);
       setSnackbar({
         open: true,
-        message: "Plan yadda saxlanılarkən xəta baş verdi.",
+        message: "An error occurred while saving the plan.",
         severity: 'error'
       });
     }
@@ -233,14 +231,14 @@ function Home() {
       fetchInitialData();
       setSnackbar({
         open: true,
-        message: "Səyahət planı uğurla silindi! 🗑️",
+        message: "Travel plan successfully deleted! 🗑️",
         severity: 'success'
       });
     } catch (error) {
-      console.error("Plan silinərkən xəta:", error);
+      console.error("Error deleting plan:", error);
       setSnackbar({
         open: true,
-        message: "Plan silinərkən xəta baş verdi.",
+        message: "An error occurred while deleting the plan.",
         severity: 'error'
       });
     }
@@ -255,13 +253,13 @@ function Home() {
     }
   };
 
-  const uniqueCountries = ['Bütün ölkələr', ...new Set([...destinations.map(d => d.title), ...places.map(p => p.city)])];
-  const uniqueCategories = ['Bütün kateqoriyalar', ...new Set(places.map(p => p.category))];
+  const uniqueCountries = ['All Countries', ...new Set([...destinations.map(d => d.title), ...places.map(p => p.city)])];
+  const uniqueCategories = ['All Categories', ...new Set(places.map(p => p.category))];
 
   const filteredDestinations = destinations.filter(dest => {
     const matchesSearch = dest.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           dest.description.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCountry = selectedCountry === 'Bütün ölkələr' || dest.title.toLowerCase().includes(selectedCountry.toLowerCase());
+    const matchesCountry = selectedCountry === 'All Countries' || dest.title.toLowerCase().includes(selectedCountry.toLowerCase());
     return matchesSearch && matchesCountry;
   });
 
@@ -269,8 +267,8 @@ function Home() {
     const matchesSearch = place.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           place.city.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           place.category.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCountry = selectedCountry === 'Bütün ölkələr' || place.city.toLowerCase().includes(selectedCountry.toLowerCase());
-    const matchesCategory = selectedCategory === 'Bütün kateqoriyalar' || place.category === selectedCategory;
+    const matchesCountry = selectedCountry === 'All Countries' || place.city.toLowerCase().includes(selectedCountry.toLowerCase());
+    const matchesCategory = selectedCategory === 'All Categories' || place.category === selectedCategory;
     return matchesSearch && matchesCountry && matchesCategory;
   });
 
@@ -280,7 +278,7 @@ function Home() {
 
   return (
     <Container maxWidth="lg" sx={{ mt: 4, mb: 8 }}>
-      {/* İMMERSİV HERO BANNER */}
+      {/* IMMERSIVE HERO BANNER */}
       <Box 
         sx={{ 
           position: 'relative', 
@@ -317,10 +315,10 @@ function Home() {
             </Typography>
           </Box>
           <Typography variant="h3" sx={{ fontWeight: 900, mb: 2, fontSize: { xs: '2.2rem', md: '3rem' }, lineHeight: 1.15, letterSpacing: '-0.5px' }}>
-            Dünyanı Kəşf Et & Arzularını Planla 🌍
+            Explore the World & Plan Your Dreams 🌍
           </Typography>
           <Typography variant="body1" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '1.1rem', lineHeight: 1.6 }}>
-            Sevimli istiqamətlər seç, spesifik məkanları 1 toxunuşla planına əlavə et və unudulmaz xatirələr yaşa.
+            Choose your favorite destinations, add specific places to your plan with a single tap, and live unforgettable memories.
           </Typography>
         </Box>
         <Button
@@ -344,11 +342,11 @@ function Home() {
             transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
           }}
         >
-          Yeni Plan Yarat
+          Create New Plan
         </Button>
       </Box>
 
-      {/* AXTARIŞ SƏTRİ VƏ FİLTRLƏR */}
+      {/* SEARCH BAR & FILTERS */}
       <Box 
         sx={{ 
           display: 'flex', 
@@ -368,7 +366,7 @@ function Home() {
           <Box
             component="input"
             type="text"
-            placeholder="Ölkə, şəhər, muzey, kafe, restoran və ya məkan axtar..."
+            placeholder="Search country, city, museum, cafe, restaurant or place..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             sx={{
@@ -387,11 +385,11 @@ function Home() {
           />
         </Box>
 
-        {/* ÖLKƏ VƏ KATEQORIYA ÇİPLƏRİ (FİLTRLƏR) */}
+        {/* COUNTRY & CATEGORY CHIPS */}
         <Box sx={{ borderTop: '1px solid', borderColor: 'divider', pt: 2.5, display: 'flex', flexDirection: 'column', gap: 2 }}>
           <Box>
             <Typography variant="caption" sx={{ fontWeight: 800, color: 'text.secondary', display: 'flex', alignItems: 'center', gap: 1, mb: 1, textTransform: 'uppercase', letterSpacing: 0.5 }}>
-              <FilterIcon fontSize="small" color="primary" /> İstiqamət / Ölkə üzrə:
+              <FilterIcon fontSize="small" color="primary" /> By Destination / Country:
             </Typography>
             <Stack direction="row" spacing={1} sx={{ overflowX: 'auto', pb: 1, '&::-webkit-scrollbar': { height: '4px' }, '&::-webkit-scrollbar-thumb': { bgcolor: 'divider', borderRadius: '4px' } }}>
               {uniqueCountries.map((country, index) => (
@@ -410,7 +408,7 @@ function Home() {
           {currentTab === 1 && (
             <Box>
               <Typography variant="caption" sx={{ fontWeight: 800, color: 'text.secondary', display: 'flex', alignItems: 'center', gap: 1, mb: 1, textTransform: 'uppercase', letterSpacing: 0.5 }}>
-                <FilterIcon fontSize="small" color="secondary" /> Kateqoriya üzrə:
+                <FilterIcon fontSize="small" color="secondary" /> By Category:
               </Typography>
               <Stack direction="row" spacing={1} sx={{ overflowX: 'auto', pb: 1, '&::-webkit-scrollbar': { height: '4px' }, '&::-webkit-scrollbar-thumb': { bgcolor: 'divider', borderRadius: '4px' } }}>
                 {uniqueCategories.map((cat, index) => (
@@ -429,7 +427,7 @@ function Home() {
         </Box>
       </Box>
 
-      {/* CAPSULE-STYLE (SEGMENTED) MODERN TAB MENYU */}
+      {/* MODERN TAB MENU */}
       <Box sx={{ mb: 5, display: 'flex', justifyContent: 'center' }}>
         <Tabs 
           value={currentTab} 
@@ -461,19 +459,19 @@ function Home() {
             }
           }}
         >
-          <Tab icon={<ExploreIcon sx={{ mr: 1 }} />} iconPosition="start" label="Ölkələr & Şəhərlər" />
-          <Tab icon={<PlaceIcon sx={{ mr: 1 }} />} iconPosition="start" label="Maraqlı Məkanlar" />
-          <Tab icon={<BookmarkIcon sx={{ mr: 1 }} />} iconPosition="start" label={`Seçdiyim Planlar (${myTrips.length})`} />
+          <Tab icon={<ExploreIcon sx={{ mr: 1 }} />} iconPosition="start" label="Countries & Cities" />
+          <Tab icon={<PlaceIcon sx={{ mr: 1 }} />} iconPosition="start" label="Interesting Places" />
+          <Tab icon={<BookmarkIcon sx={{ mr: 1 }} />} iconPosition="start" label={`My Itineraries (${myTrips.length})`} />
         </Tabs>
       </Box>
 
-      {/* TAB 0: ÖLKƏLƏR & ŞƏHƏRLƏR */}
+      {/* TAB 0: COUNTRIES & CITIES */}
       {currentTab === 0 && (
         <Fade in timeout={400}>
           <Box>
             {filteredDestinations.length === 0 ? (
               <Box sx={{ textAlign: 'center', mt: 4, p: 8, bgcolor: 'background.paper', borderRadius: 5, boxShadow: '0 10px 30px rgba(0,0,0,0.03)', border: '1px dashed', borderColor: 'divider' }}>
-                <Typography variant="h6" color="text.secondary" sx={{ fontWeight: 600 }}>Heç bir uyğun istiqamət tapılmadı.</Typography>
+                <Typography variant="h6" color="text.secondary" sx={{ fontWeight: 600 }}>No matching destinations found.</Typography>
               </Box>
             ) : (
               <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, width: '100%' }}>
@@ -492,13 +490,13 @@ function Home() {
         </Fade>
       )}
 
-      {/* TAB 1: SPESİFİK MƏKANLAR */}
+      {/* TAB 1: SPECIFIC PLACES */}
       {currentTab === 1 && (
         <Fade in timeout={400}>
           <Box>
             {filteredPlaces.length === 0 ? (
               <Box sx={{ textAlign: 'center', mt: 4, p: 8, bgcolor: 'background.paper', borderRadius: 5, boxShadow: '0 10px 30px rgba(0,0,0,0.03)', border: '1px dashed', borderColor: 'divider' }}>
-                <Typography variant="h6" color="text.secondary" sx={{ fontWeight: 600 }}>Heç bir spesifik məkan tapılmadı.</Typography>
+                <Typography variant="h6" color="text.secondary" sx={{ fontWeight: 600 }}>No specific places found.</Typography>
               </Box>
             ) : (
               <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, width: '100%' }}>
@@ -517,20 +515,20 @@ function Home() {
         </Fade>
       )}
 
-      {/* TAB 2: MƏNİM PLANLARIM */}
+      {/* TAB 2: MY ITINERARIES */}
       {currentTab === 2 && (
         <Fade in timeout={400}>
           <Box>
             {filteredTrips.length === 0 ? (
               <Box sx={{ textAlign: 'center', mt: 4, p: 8, bgcolor: 'background.paper', borderRadius: 5, boxShadow: '0 10px 30px rgba(0,0,0,0.03)', border: '1px dashed', borderColor: 'divider' }}>
-                <Typography variant="h6" color="text.secondary" sx={{ fontWeight: 600, mb: 2 }}>Hələ planlaşdırılmış marşrut yoxdur.</Typography>
+                <Typography variant="h6" color="text.secondary" sx={{ fontWeight: 600, mb: 2 }}>No planned itineraries yet.</Typography>
                 <Button 
                   variant="outlined" 
                   color="primary" 
                   sx={{ mt: 1, borderRadius: 3, fontWeight: 700, px: 3, py: 1.2 }}
                   onClick={() => setSearchParams({ tab: 'destinations' })}
                 >
-                  Məkanları kəşf etməyə başla
+                  Start exploring places
                 </Button>
               </Box>
             ) : (

@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import api from '../services/api';
 
-// AuthContext-i birbaşa export edirik ki, ehtiyac olan yerlərdə import etmək mümkün olsun
 export const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {

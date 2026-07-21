@@ -79,6 +79,46 @@
       ],
       "userId": "UL3QUjlYuM0",
       "id": "L4KlKZvwMp0"
+    },
+    {
+      "destination": "Paris, Fransa",
+      "startDate": "2026-07-14",
+      "endDate": "2026-07-24",
+      "budget": "",
+      "notes": "Sevgi və işıqlar şəhəri. Eyfel qülləsi və Luvr muzeyini kəşf edin.",
+      "imageUrl": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=500&q=80",
+      "activities": [
+        {
+          "type": "Muzey",
+          "name": "Luvr Muzeyi (Louvre)"
+        },
+        {
+          "type": "Restoran",
+          "name": "Le Train Bleu"
+        },
+        {
+          "type": "Kafe",
+          "name": "Café de Flore"
+        }
+      ],
+      "userId": "KkCiCw1Xr5U",
+      "id": "8MqmWZKWW30"
+    },
+    {
+      "destination": "Roma",
+      "startDate": "2026-07-27",
+      "endDate": "2026-07-24",
+      "budget": "",
+      "notes": "Əslən Roma mətbəxinin dadını çıxarmaq üçün mükəmməl yer.",
+      "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=80",
+      "activities": [
+        {
+          "type": "Restoran",
+          "name": "Roscioli Restoranı"
+        }
+      ],
+      "userId": "KkCiCw1Xr5U",
+      "id": "7S3SGLgA6uw"
     }
   ],
   "destinations": [

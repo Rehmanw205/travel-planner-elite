@@ -126,7 +126,7 @@ function PlaceCard({ place, getActivityIcon, onAddToPlan }) {
               }
             }}
           >
-            Plana Əlavə Et
+            Add to Plan
           </Button>
         </CardContent>
       </Card>

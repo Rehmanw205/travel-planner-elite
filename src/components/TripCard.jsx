@@ -4,13 +4,11 @@ import { FlightTakeoff as FlightIcon, Delete as DeleteIcon, CalendarToday as Cal
 
 function TripCard({ trip, getActivityIcon, onDelete }) {
   return (
-    // xs={12} ilə hər kart tam eni tutur və alt-alta sıralanır. 
-    // maxWidth verərək həddindən artıq uzanmasının qarşısını alırıq və mərkəzə yığırıq.
     <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'center', minWidth: 0, width: '100%' }}>
       <Card 
         sx={{ 
           width: '100%',
-          maxWidth: '750px', // Kartın maksimum genişliyi (istəyə görə dəyişə bilərsən)
+          maxWidth: '750px',
           minWidth: 0,
           display: 'flex', 
           flexDirection: 'column', 
@@ -30,7 +28,6 @@ function TripCard({ trip, getActivityIcon, onDelete }) {
           }
         }}
       >
-        {/* Şəkil hissəsi - böyüdülmüş formada (height: 240px edə bilərik) */}
         <Box sx={{ overflow: 'hidden', position: 'relative', height: 240, flexShrink: 0 }}>
           <CardMedia
             component="img"
@@ -56,7 +53,7 @@ function TripCard({ trip, getActivityIcon, onDelete }) {
               '&:hover': { bgcolor: 'error.main', transform: 'scale(1.1)' }
             }}
           >
-            <Tooltip title="Planı Sil">
+            <Tooltip title="Delete Plan">
               <IconButton onClick={() => onDelete(trip.id)} sx={{ color: 'white', p: 1 }}>
                 <DeleteIcon fontSize="small" />
               </IconButton>
@@ -67,7 +64,7 @@ function TripCard({ trip, getActivityIcon, onDelete }) {
         <CardContent sx={{ display: 'flex', flexDirection: 'column', p: 3.5, justifyContent: 'space-between', minWidth: 0 }}>
           <Box sx={{ minWidth: 0 }}>
             <Typography 
-              variant="h5" // Başlığı bir az daha böyük etdik
+              variant="h5" 
               sx={{ 
                 fontWeight: 800, 
                 mb: 1.5, 
@@ -104,7 +101,7 @@ function TripCard({ trip, getActivityIcon, onDelete }) {
             {trip.activities && trip.activities.length > 0 && (
               <Box sx={{ mt: 1.5, minWidth: 0 }}>
                 <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1, color: 'text.primary', fontSize: '0.95rem' }}>
-                  Aktivitlər:
+                  Activities:
                 </Typography>
                 <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, minWidth: 0 }}>
                   {trip.activities.map((act, idx) => (

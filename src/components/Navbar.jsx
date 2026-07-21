@@ -101,7 +101,7 @@ function Navbar() {
                     transition: 'all 0.2s ease'
                   }}
                 >
-                  Çıxış
+                  Logout
                 </Button>
               </>
             ) : (
@@ -119,7 +119,7 @@ function Navbar() {
                     '&:hover': { bgcolor: 'action.hover' }
                   }}
                 >
-                  Daxil ol
+                  Sign In
                 </Button>
                 <Button 
                   component={Link} 
@@ -140,7 +140,7 @@ function Navbar() {
                     transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
                   }}
                 >
-                  Qeydiyyat
+                  Sign Up
                 </Button>
               </>
             )}

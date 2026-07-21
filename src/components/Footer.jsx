@@ -38,43 +38,43 @@ function Footer() {
               </Typography>
             </Box>
             <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 500, lineHeight: 1.7, maxWidth: '380px' }}>
-              Dünyanın hər yerindən ən gözəl istiqamətləri kəşf edin, unudulmaz səyahət planları yaradın və xatirələrinizi bir arada toplayın.
+              Discover the most beautiful destinations from all over the world, create unforgettable travel plans, and collect your memories together.
             </Typography>
           </Grid>
 
           <Grid item xs={12} sm={6} md={3}>
             <Typography variant="subtitle2" sx={{ fontWeight: 800, mb: 2.5, textTransform: 'uppercase', letterSpacing: 1, color: 'text.primary' }}>
-              Xüsusiyyətlər
+              Features
             </Typography>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
               <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: 1 }}>
-                <PublicIcon fontSize="small" color="primary" /> Ölkələr & Şəhərlər
+                <PublicIcon fontSize="small" color="primary" /> Countries & Cities
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: 1 }}>
-                <FavIcon fontSize="small" color="secondary" /> Maraqlı Məkanlar
+                <FavIcon fontSize="small" color="secondary" /> Interesting Places
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: 1 }}>
-                <SecurityIcon fontSize="small" color="success" /> Təhlükəsiz Planlaşdırma
+                <SecurityIcon fontSize="small" color="success" /> Secure Planning
               </Typography>
             </Box>
           </Grid>
 
           <Grid item xs={12} sm={6} md={3}>
             <Typography variant="subtitle2" sx={{ fontWeight: 800, mb: 2.5, textTransform: 'uppercase', letterSpacing: 1, color: 'text.primary' }}>
-              Dəstək & Status
+              Support & Status
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 500, lineHeight: 1.7 }}>
-              Hər hansı sual və ya təklifiniz üçün sistem daxilindəki dəstək xəttindən istifadə edə bilərsiniz. Səyahətiniz uğurlu olsun! ✈️
+              For any questions or suggestions, you can use the in-system support line. Have a great trip! ✈️
             </Typography>
           </Grid>
         </Grid>
 
         <Box sx={{ borderTop: '1px solid', borderColor: 'divider', pt: 4, display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, justifyContent: 'space-between', alignItems: 'center', gap: 2, textAlign: { xs: 'center', sm: 'left' } }}>
           <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 500 }}>
-            © {new Date().getFullYear()} TravelPlanner Elite. Bütün hüquqlar qorunur.
+            © {new Date().getFullYear()} TravelPlanner Elite. All rights reserved.
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: 0.5 }}>
-            Sevgi və ehtirasla hazırlanmışdır 🌍
+            Crafted with love and passion 🌍
           </Typography>
         </Box>
       </Container>
