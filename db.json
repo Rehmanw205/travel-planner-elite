@@ -1,0 +1,285 @@
+{
+  "users": [
+    {
+      "fullName": "rehim",
+      "email": "rehim@gmail.com",
+      "password": "rehim123",
+      "id": "KkCiCw1Xr5U"
+    },
+    {
+      "name": "rehman1",
+      "email": "rehman123@gmail.com",
+      "password": "rehman123",
+      "id": "r07IEj1s15s"
+    },
+    {
+      "name": "nesibe",
+      "email": "nesibe@gmail.com",
+      "password": "nesibe123",
+      "id": "ybwofW_I45g"
+    },
+    {
+      "name": "senan",
+      "email": "senan@gmail.com",
+      "password": "senan123",
+      "id": "rugQ5Q78irU"
+    },
+    {
+      "name": "kenan",
+      "email": "kenan@gmail.com",
+      "password": "kenan123",
+      "id": "UL3QUjlYuM0"
+    }
+  ],
+  "trips": [
+    {
+      "destination": "Paris, Fransa",
+      "startDate": "2026-07-08",
+      "endDate": "2026-07-29",
+      "budget": "",
+      "notes": "Sevgi və işıqlar şəhəri. Eyfel qülləsi və Luvr muzeyini kəşf edin.",
+      "imageUrl": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=500&q=80",
+      "activities": [
+        {
+          "type": "Muzey",
+          "name": "Luvr Muzeyi (Louvre)"
+        },
+        {
+          "type": "Restoran",
+          "name": "Le Train Bleu"
+        },
+        {
+          "type": "Kafe",
+          "name": "Café de Flore"
+        }
+      ],
+      "userId": "UL3QUjlYuM0",
+      "id": "DZjEDLKWFRE"
+    },
+    {
+      "destination": "Paris, Fransa",
+      "startDate": "2026-07-22",
+      "endDate": "2026-07-30",
+      "budget": "",
+      "notes": "Sevgi və işıqlar şəhəri. Eyfel qülləsi və Luvr muzeyini kəşf edin.",
+      "imageUrl": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=500&q=80",
+      "activities": [
+        {
+          "type": "Muzey",
+          "name": "Luvr Muzeyi (Louvre)"
+        },
+        {
+          "type": "Restoran",
+          "name": "Le Train Bleu"
+        },
+        {
+          "type": "Restoran",
+          "name": "hgdhtdyht"
+        }
+      ],
+      "userId": "UL3QUjlYuM0",
+      "id": "L4KlKZvwMp0"
+    }
+  ],
+  "destinations": [
+    {
+      "id": "1",
+      "title": "Paris, Fransa",
+      "description": "Sevgi və işıqlar şəhəri. Eyfel qülləsi və Luvr muzeyini kəşf edin.",
+      "imageUrl": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=500&q=80",
+      "activities": [
+        {
+          "type": "Muzey",
+          "name": "Luvr Muzeyi (Louvre)"
+        },
+        {
+          "type": "Restoran",
+          "name": "Le Train Bleu"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Roma, İtaliya",
+      "description": "Tarixin canlı şahidi. Kolizey, Trevi fontanı və möhtəşəm İtalyan mətbəxi.",
+      "imageUrl": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=500&q=80",
+      "activities": [
+        {
+          "type": "Tarixi Məkan",
+          "name": "Kolizey və Roma Forumu"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Tokio, Yaponiya",
+      "description": "Müasir texnologiya ilə qədim ənənələrin qovuşduğu unikal meqapolis.",
+      "imageUrl": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=500&q=80",
+      "activities": [
+        {
+          "type": "Tarixi Məkan",
+          "name": "Senso-ji Məbədi"
+        },
+        {
+          "type": "Restoran",
+          "name": "Ichiran Ramen"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Nyu-York, ABŞ",
+      "description": "Heç vaxt yatmayan şəhər. Gökdelenlər, Brodvey və Central Park.",
+      "imageUrl": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=500&q=80",
+      "activities": [
+        {
+          "type": "Gəzinti",
+          "name": "Central Park"
+        },
+        {
+          "type": "Muzey",
+          "name": "Metropolitan Muzeyi"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "İstanbul, Türkiyə",
+      "description": "İki qitəni birləşdirən tarix və mədəniyyət xəzinəsi.",
+      "imageUrl": "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=500&q=80",
+      "activities": [
+        {
+          "type": "Tarixi Məkan",
+          "name": "Ayasofya Məscidi"
+        },
+        {
+          "type": "Restoran",
+          "name": "Karaköy Güllüoğlu"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Barselona, İspaniya",
+      "description": "Qaudinin memarlıq inciləri, dəniz kənarı və Kataloniya ruhu.",
+      "imageUrl": "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=500&q=80",
+      "activities": [
+        {
+          "type": "Tarixi Məkan",
+          "name": "Sagrada Familia"
+        }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "101",
+      "city": "Paris",
+      "name": "Café de Flore",
+      "category": "Kafe",
+      "rating": 4.8,
+      "description": "Paris'in ən tarixi və əfsanəvi kafelərindən biri.",
+      "imageUrl": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "id": "102",
+      "city": "Paris",
+      "name": "Luvr Muzeyi",
+      "category": "Muzey",
+      "rating": 4.9,
+      "description": "Dünyanın ən böyük incəsənət muzeyi və tarixi abidəsi.",
+      "imageUrl": "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "id": "103",
+      "city": "Roma",
+      "name": "Roscioli Restoranı",
+      "category": "Restoran",
+      "rating": 4.7,
+      "description": "Əslən Roma mətbəxinin dadını çıxarmaq üçün mükəmməl yer.",
+      "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "id": "104",
+      "city": "Paris",
+      "name": "Montmartre Gəzintisi",
+      "category": "Gəzinti",
+      "rating": 4.9,
+      "description": "Sənətkarların küçələri və möhtəşəm şəhər mənzərəsi.",
+      "imageUrl": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "id": "105",
+      "city": "Tokio",
+      "name": "Ichiran Ramen Shinjuku",
+      "category": "Restoran",
+      "rating": 4.9,
+      "description": "Dünyaca məşhur yapon ramenini dadmaq üçün əvəzolunmaz nöqtə.",
+      "imageUrl": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "id": "106",
+      "city": "Tokio",
+      "name": "TeamLab Planets",
+      "category": "Muzey",
+      "rating": 4.8,
+      "description": "Müasir rəqəmsal incəsənət və işıq instalyasiyaları sərgisi.",
+      "imageUrl": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "id": "107",
+      "city": "Nyu-York",
+      "name": "Joe's Pizza",
+      "category": "Restoran",
+      "rating": 4.6,
+      "description": "Nyu-York tərzində əsl klassik dilim pizza.",
+      "imageUrl": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "id": "108",
+      "city": "Nyu-York",
+      "name": "Metropolitan İncəsənət Muzeyi",
+      "category": "Muzey",
+      "rating": 4.9,
+      "description": "Birləşmiş Ştatların ən böyük incəsənət muzeylərindən biri.",
+      "imageUrl": "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "id": "109",
+      "city": "İstanbul",
+      "name": "Karaköy Güllüoğlu",
+      "category": "Kafe",
+      "rating": 4.9,
+      "description": "Əslən İstanbul paxlavasının və şirniyyatlarının ən ünvanlı yeri.",
+      "imageUrl": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "id": "110",
+      "city": "İstanbul",
+      "name": "Topqapı Sarayı",
+      "category": "Muzey",
+      "rating": 4.7,
+      "description": "Osmanlı imperiyasının illərlə idarə mərkəzi olmuş tarixi saray.",
+      "imageUrl": "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "id": "111",
+      "city": "Barselona",
+      "name": "Park Güell",
+      "category": "Gəzinti",
+      "rating": 4.8,
+      "description": "Qaudinin mozaika sənəti ilə bəzədilmiş sehrli parkı.",
+      "imageUrl": "https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "id": "112",
+      "city": "Barselona",
+      "name": "Cervecería Catalana",
+      "category": "Restoran",
+      "rating": 4.7,
+      "description": "İspaniya tapaslarının və dəniz məhsullarının dadına baxmaq üçün əla məkan.",
+      "imageUrl": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=500&q=80"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
